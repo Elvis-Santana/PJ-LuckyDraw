@@ -1,0 +1,19 @@
+<button (click)="typeLuckyDrawResert.emit()" class="back">VOLTAR</button>
+<form [formGroup]="form">
+  <div class="form-group">
+    <label for="name">Nome do sorteio/refa</label>
+    <input type="text" name="name" id="name" formControlName="name" placeholder="Digite o nome do sorteio/refa">
+  </div>
+
+
+
+  @if(typeLuckyDraw() == cardType.RifaNumerica){
+  <div class="form-group">
+    <label for="quantity">quantidade de números</label>
+    <input type="number" min="0" name="quantity" id="quantity" formControlName="quantity">
+  </div>
+  }
+
+
+  <button (click)="nav()" type="button">confirmar</button>
+</form>

@@ -1,0 +1,59 @@
+:host {
+  display: flex;
+  width: 90%;
+    flex-direction: column;
+
+}
+.back{
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+
+  font-size: .5rem;
+
+  &:active{
+    transform: scale(.9);
+  }
+}
+form {
+  padding: .5rem;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: auto;
+  background-color: rgb(250, 215, 163);
+  align-items: center;
+
+  input,
+  button {
+    border: none;
+    padding: .5rem;
+    border-radius: 2px;
+  }
+  input{
+    font-size: 1.1rem;
+    &::placeholder{
+      font-size:1rem;
+    }
+
+  }
+
+  button {
+    text-transform: uppercase;
+      margin-top: .5rem;
+
+  }
+}
+
+.form-group {
+  margin-top: .5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+
+  label{
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+}

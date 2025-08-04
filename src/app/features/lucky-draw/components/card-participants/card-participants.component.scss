@@ -1,0 +1,136 @@
+// $backgroundColor: #f5f7fa;
+// $colorBtnAdd: #4f8a8b;
+// $colorBtnAdd--Active: #306b73;
+// $colorBtnDelete: #ff6f61;
+// $colorBtnSubmit: #4f8a8b;
+// $backgroundColor-number-select: #f9d423;
+
+
+:host {
+  padding: .15rem;
+  flex: 1 1 300px;
+  max-height: 150px;
+  box-shadow: 0 0 2.5px 1px;
+  border-radius: 5px;
+  display: grid;
+  grid-template-areas:
+    "header  header header"
+    "body  footer footer ";
+  grid-template-columns: auto 1fr;
+
+  @media (min-width: 600px) {}
+
+  @media (min-width: 1025px) {}
+}
+
+.card-participants {
+  &.--hander {
+    display: flex;
+    width: 100%;
+    grid-area: header;
+    justify-content: space-between;
+
+    h3 {
+      width: auto;
+      white-space: normal;
+      word-break: break-word;
+    }
+
+    div {
+      display: flex;
+      gap: .5rem;
+      button {
+        height: 2rem;
+        padding: .5rem;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  &.--body {
+    grid-area: body;
+
+    form {
+      display: flex;
+      flex-direction: column;
+
+      input {
+        border-top-left-radius: 5px;
+        border-top-right-radius: 5px;
+        height: 3rem;
+        font-size: 1.5rem;
+
+        &:focus {
+          border: none;
+        }
+      }
+
+      button {
+        border-top-left-radius: 0;
+        border-top-right-radius: 0;
+      }
+
+      * {
+        border: none;
+        width: 70px;
+      }
+    }
+  }
+
+  &.--footer {
+    grid-area: footer;
+    padding: .25rem;
+    // box-shadow: 0 0 5px 1px;
+    // border-radius: 5px;
+    display: flex;
+    gap: .25rem;
+    overflow-y: auto;
+    align-items: center;
+    margin: .25rem;
+
+
+    &::-webkit-scrollbar {
+      background-color: #000;
+      width: 5px;
+      height: 8px;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgba(0, 0, 0, 0.39);
+      border-radius: 10px;
+    }
+
+    .number-select {
+      background-color: var(--quaternary);
+      width: 20px;
+      height: 20px;
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50%;
+    }
+  }
+}
+
+.btn {
+  border: none;
+  border-radius: 5px;
+
+  &.--delete {
+    background-color: var(--trechary);
+  }
+
+  &.--submit {
+    background-color: var(--primary);
+    height: 2rem;
+  }
+
+  &.--add {
+    background-color: var(--secondary);
+
+    &.--active {
+      background-color: red;
+    }
+  }
+}

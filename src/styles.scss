@@ -1,1 +1,45 @@
+@use 'variables.scss' as *;
+
+// Custom Theming for Angular Material
+// For more information: https://material.angular.dev/guide/theming
+@use '@angular/material' as mat;
+
+html {
+  @include mat.theme((color: (theme-type: light,
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    ));
+}
+
 /* You can add global styles to this file, and also import other style files */
+
+
+
+:root {
+  --primary: #383E6E;
+  --secondary: #A0373D;
+  --trechary: #983586;
+  --quaternary: #DBB184;
+  --quentary: #A76E6F
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  font-family: Roboto,
+    "Helvetica Neue", sans-serif;
+  min-width: 200px;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}

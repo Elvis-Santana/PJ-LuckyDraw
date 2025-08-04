@@ -1,0 +1,39 @@
+@let _cards =luckyDrawService.getCards();
+@let _participants =  luckyDrawService.getCurrentDb()?.participants;
+@let _participant = luckyDrawService.getSelectedParticipant();
+
+<article  class="container__button-lucky-draw">
+  @for (item of _cards; track $index) {
+  <app-button-lucky-draw [buttonLuckyDraw]="item" (mark)="onMarkCard($event)" />
+
+  }
+
+</article>
+
+<section class="container__form">
+  <form class="form__" [formGroup]="form" role="form" (ngSubmit)="addParticipant()">
+    <div class="form__group">
+      <input class="participantName" type="text" name="" id="" placeholder="digite seu nome" formControlName="participantName">
+    </div>
+
+
+    <div>
+      <button [disabled]="form.invalid" type="submit">
+        <mat-icon>add</mat-icon>
+      </button>
+    </div>
+  </form>
+
+  <article class="container__participantes">
+    @for (item of _participants; track $index) {
+    <app-card-participants
+      [participantActive]="item===_participant"
+      (select)="onSelectParticipant($event)"
+      (participantDelete)="onDeleteParticipant($event)"
+      [participant]="item"
+    />
+
+    }
+  </article>
+
+</section>

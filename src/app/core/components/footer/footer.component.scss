@@ -1,0 +1,84 @@
+@use 'variables.scss' as *;
+
+:host {
+  display: flex;
+  justify-content: center;
+  background-color: var(--primary);
+ margin-top: auto;
+
+}
+
+footer {
+  display: flex;
+
+  padding: .5rem 0;
+  height: auto;
+  flex-direction: column;
+  max-width: 1200px;
+  flex-shrink: 1;
+
+  width: 100%;
+  color: #ffffff;
+
+  text-align: center;
+
+  .social__media {
+    padding: .25rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    flex-direction: column;
+
+    div[role="alert"] {
+      width: auto;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+      justify-content: center;
+
+      a[role="link"] {
+        cursor: pointer;
+        color: #ffffff;
+        text-decoration: none;
+
+      }
+    }
+
+    @media (min-width: 600px) {
+      justify-content: space-between;
+      flex-direction: row;
+
+
+    }
+  }
+
+
+}
+
+span {
+  margin: 10px 0;
+  width: 100%;
+  height: 2px;
+  box-sizing: border-box;
+  background-color:#ffffff;
+}
+
+ul {
+  display: flex;
+  justify-content: center;
+
+  a, li { list-style: none;}
+
+  a {  color: #ffffff; }
+
+  @media (min-width: 600px) {
+    justify-content: start
+  }
+}
+
+.copy {
+  padding: .25rem;
+
+  @media (min-width: 600px) { text-align: start;}
+}

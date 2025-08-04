@@ -1,0 +1,28 @@
+@let _participant = participant();
+
+
+<header  class="card-participants --hander">
+  <h3>{{_participant.name}}</h3>
+  <div>
+
+    <button (click)="DeleteParticipant()" class="btn --delete">DELETE</button>
+    <button (click)="SelectParticipant(_participant)" [ngClass]="{'--active':participantActive()}"
+      class="btn --add">add</button>
+  </div>
+</header>
+
+<section class="card-participants --body">
+  <form role="form" [formGroup]="form">
+    <input type="number" name="number">
+    <button type="submit" class="btn --submit">ENTER</button>
+
+  </form>
+</section>
+
+<footer class="card-participants --footer">
+
+  @for (item of _participant.numbers; track $index) {
+  <p class="number-select">{{item.numberSelect}}</p>
+
+  }
+</footer>

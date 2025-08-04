@@ -1,0 +1,49 @@
+@use 'variables.scss' as *;
+
+:host {
+
+
+  display: grid;
+  height: auto;
+  width: 100%;
+  grid-template-rows: auto 1fr auto;
+
+
+
+  border-radius: 5px;
+  padding: .5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
+  p,button {
+    font-size: 1.5rem;
+    margin-top: .5rem;
+
+  }
+
+  button {
+    border: none;
+    padding: .5rem;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    border-radius: 5px;
+
+
+
+  }
+
+  @media (min-width: 600px) {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+    flex-wrap: wrap;
+    height: 20rem;
+
+
+
+  }
+
+  @media (min-width: 1024px) {}
+
+
+
+
+}

@@ -1,0 +1,107 @@
+ @use 'variables.scss' as *;
+
+ %flexCenterEmColumn {
+   display: flex;
+   align-items: center;
+   flex-direction: column;
+ }
+
+ :host {
+   @extend %flexCenterEmColumn;
+
+   //  .hr_1 {
+   //    width: 100%;
+   //    box-sizing: border-box;
+   //    max-width: 1200px;
+
+   //  }
+ }
+
+ .escolher {
+   width: 100%;
+
+   @extend %flexCenterEmColumn;
+   max-width: 1200px;
+
+   .title_home_1 {
+     text-align: center;
+     font-size: clamp(1rem, 2.5vw, 2rem);
+
+     text-transform: uppercase;
+   }
+
+
+
+ }
+
+ .container_escolher_card {
+   display: flex;
+   flex-wrap: wrap;
+   justify-content: center;
+   width: 100%;
+   height: auto;
+   gap: .5rem;
+   padding: .5rem;
+   box-sizing: border-box;
+
+   max-width: 900px;
+
+
+
+   @media (min-width: 1024px) {}
+
+
+ }
+
+ .container_home {
+
+   width: 100%;
+
+   &.--parte1 {
+
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     height: 400px;
+
+     background: url("../../../../public/Gemini_Generated_Image_drs2cjdrs2cjdrs2.png")no-repeat fixed center;
+
+
+     background-size: cover;
+
+     .text {
+       width: 100%;
+       max-width: 400px;
+       border-radius: 5px;
+       backdrop-filter: blur(20px);
+       background-color: rgba(0, 0, 0, 0.116);
+       padding: clamp(.1rem, 2.5vw, 2rem);
+
+       color: rgb(207, 207, 207);
+
+     }
+   }
+
+   &.--parte2 {
+
+
+     display: grid;
+     grid-template-columns: repeat(1, 1fr);
+
+     flex-wrap: wrap;
+     gap: .5rem;
+     padding: .25rem;
+     justify-items: center;
+     box-sizing: border-box;
+     max-width: 1200px;
+
+     //  @media (min-width: 600px) {
+     //    grid-template-columns: repeat(2, 1fr);
+
+     //  }
+
+
+   }
+
+
+ }

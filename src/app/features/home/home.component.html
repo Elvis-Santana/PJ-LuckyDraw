@@ -1,0 +1,64 @@
+<section class="container_home --parte1">
+
+  <div class="text">
+    <h2>
+      Bem-vindo ao nosso site de sorteios! Aqui você pode criar e gerenciar seus sorteios de forma simples e rápida.
+
+    </h2>
+  </div>
+
+</section>
+
+
+
+
+<section class="container_home --parte2">
+
+  @for (item of card_exemple(); track $index) {
+    <app-card-example-function [card]="item"></app-card-example-function>
+
+  }
+
+
+
+
+
+</section>
+<!-- <hr class="hr_1"> -->
+
+
+@if(typeLuckyDraw()==null ){
+<section class="escolher">
+  <h2 class="title_home_1">Qual tipo de sorteio você quer ?</h2>
+
+  <article class="container_escolher_card ">
+
+
+    @for (item of cardTypeSelect(); track $index) {
+    <app-card-type-select [cardType]="item" (selectType)="oneEventSelectType($event)" />
+    }
+
+
+  </article>
+
+
+</section>
+
+<section class="escolher">
+  <h2>Lista de sorteios</h2>
+
+  <article class="container_escolher_card">
+
+    @for (item of db(); track $index) {
+    <app-card-draw [draw]="item"></app-card-draw>
+
+    }
+  </article>
+
+</section>
+
+}@else {
+<app-config-lucky-draw (typeLuckyDrawResert)="eventResertTypeLuckyDraw()"
+  [typeLuckyDraw]="typeLuckyDraw()!" />
+
+}
