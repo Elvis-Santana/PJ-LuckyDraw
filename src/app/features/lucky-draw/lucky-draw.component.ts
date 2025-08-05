@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, inject, signal, ViewChild, Renderer2, effect, OnInit } from '@angular/core';
+import {  Component, inject } from '@angular/core';
 import { v4 as uuid } from 'uuid';
 import { FormGroup, FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import ILuckyDraw from '../../shared/interfaces/ILucky-draw';
@@ -7,9 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CardParticipantsComponent } from "./components/card-participants/card-participants.component";
 import { IParticipants } from '../../shared/interfaces/IParticipants';
 import { LuckyDrawService } from './services/lucky-draw-service/lucky-draw.service';
-import { DbService } from '../../shared/services/db/db.service';
-import { TypeLuckyDraw } from '../../shared/enums/Type-lucky-draw';
-import { IDb } from '../../shared/interfaces/IDb';
+
 import { MatIconModule } from '@angular/material/icon';
 
 @Component({
@@ -20,24 +18,27 @@ import { MatIconModule } from '@angular/material/icon';
 })
 export class LuckyDrawComponent {
 
+  protected readonly luckyDrawService = inject(LuckyDrawService);
 
-
-  // protected currentDb = signal<IDb | null>(null);
+  public cards = this.luckyDrawService.cards;
+  public participant = this.luckyDrawService.participante;
+  public participants = this.luckyDrawService.participants;
 
   protected form = new FormGroup({
     participantName: new FormControl<string>('', Validators.required)
   })
 
-  protected luckyDrawService = inject(LuckyDrawService);
 
-  protected route = inject(ActivatedRoute);
+  protected readonly route = inject(ActivatedRoute);
 
 
   constructor() {
 
     const id = (this.route.snapshot.paramMap.get('id')!);
-    this.luckyDrawService.setCurrentDb(id);
-    this.luckyDrawService.initSorteio();
+
+    this.luckyDrawService.setSorterioDb(id);
+
+
 
   }
 
@@ -59,7 +60,7 @@ export class LuckyDrawComponent {
   }
 
   protected onMarkCard(card: ILuckyDraw) {
-    if (!this.luckyDrawService.getSelectedParticipant()) {
+    if (!this.participant()) {
       alert('Selecione um participante');
       return;
     }
@@ -72,9 +73,9 @@ export class LuckyDrawComponent {
   protected onSelectParticipant = (participant: IParticipants) =>
     this.luckyDrawService.setSelectedParticipant(participant)
 
-  onDeleteParticipant($event: IParticipants) {
+  protected onDeleteParticipant($event: IParticipants) {
 
-    this.luckyDrawService.DeleteParticipant($event);
+    this.luckyDrawService.deleteParticipant($event);
 
   }
 }

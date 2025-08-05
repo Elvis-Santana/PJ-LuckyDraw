@@ -9,11 +9,12 @@ import { DbService } from '../../shared/services/db/db.service';
 import { CardDrawComponent } from "./components/card-draw/card-draw.component";
 import { MatIconModule } from "@angular/material/icon";
 import { CardExampleFunctionComponent, ICard_example_function } from "./components/card-example-function/card-example-function.component";
+import { AsyncPipe } from '@angular/common';
 
 
 @Component({
   selector: 'app-home',
-  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent],
+  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent,AsyncPipe],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -51,7 +52,7 @@ export class HomeComponent {
 
   protected dbService = inject(DbService);
 
-  protected db = () => this.dbService.getDb();
+  public db = this.dbService.dbRyl;
   protected typeLuckyDraw = signal<TypeLuckyDraw | null>(null);
   protected cardTypeSelect = signal<ICardTypeSelect[]>([
     {

@@ -1,9 +1,7 @@
-@let _cards =luckyDrawService.getCards();
-@let _participants =  luckyDrawService.getCurrentDb()?.participants;
-@let _participant = luckyDrawService.getSelectedParticipant();
+
 
 <article  class="container__button-lucky-draw">
-  @for (item of _cards; track $index) {
+  @for (item of cards(); track $index) {
   <app-button-lucky-draw [buttonLuckyDraw]="item" (mark)="onMarkCard($event)" />
 
   }
@@ -25,9 +23,9 @@
   </form>
 
   <article class="container__participantes">
-    @for (item of _participants; track $index) {
+    @for (item of participants(); track $index) {
     <app-card-participants
-      [participantActive]="item===_participant"
+      [participantActive]="item===participant()"
       (select)="onSelectParticipant($event)"
       (participantDelete)="onDeleteParticipant($event)"
       [participant]="item"
