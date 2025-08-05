@@ -1,9 +1,7 @@
-import { Injectable, signal } from '@angular/core';
+import { effect, Injectable, signal } from '@angular/core';
 import { IParticipants } from '../../interfaces/IParticipants';
-import { single } from 'rxjs';
 import ILuckyDraw from '../../interfaces/ILucky-draw';
-import { Draw, IDb } from '../../interfaces/IDb';
-import { TypeDb } from '../../enums/TypeDb'
+import { IDb } from '../../interfaces/IDb';
 
 
 @Injectable({
@@ -11,11 +9,15 @@ import { TypeDb } from '../../enums/TypeDb'
 })
 export class DbService {
 
-  protected Db = signal<IDb[]>([]);
-  public getDb = () => this.Db();
+  protected db = signal<IDb[]>([]);
+
+  public readonly dbRyl = this.db.asReadonly();
 
   constructor() {
     this.init();
+   
+
+
   }
 
 
@@ -23,36 +25,41 @@ export class DbService {
     if (!JSON.parse(localStorage.getItem("db")!)) {
       localStorage.setItem("db", JSON.stringify([]))
     }
-    this.Db.set(JSON.parse(localStorage.getItem("db")!));
+    this.db.set(JSON.parse(localStorage.getItem("db")!));
 
   }
 
 
-  protected save = () => localStorage.setItem("db", JSON.stringify(this.Db()!))
+  private save = () => {
+    const db = this.dbRyl();
+    localStorage.setItem("db", JSON.stringify(db));
+    this.db.update(_=> [...db]);
+
+  }
 
 
   public add(draw: IDb) {
-    this.Db.update(e => [...e!, draw]);
+    this.db.update(d => [draw,...d ]);
     this.save();
   }
 
   public addParticipant(db: IDb, participant: IParticipants) {
-    db.participants = [participant, ...db.participants ?? []]!;
+    db.participants = [participant, ...(db.participants || [])];
     this.save();
+
   }
 
   public deleteParticipant(db: IDb, participant: IParticipants) {
 
 
-   if(!(confirm(`Tem certeza que ${participant.name}?`) || false))
-    return;
+    if (!(confirm(`Tem certeza que deseja deletar o ${participant.name}?`) || false))
+      return;
 
     const luckyDrawsArray = db.luckyDraws?.filter(l => l.idParticipant == participant.id)!;
     luckyDrawsArray.forEach(l => this.selectionCard(participant, l));
-
-
     const currentParticipant = db.participants?.filter(e => e.id !== participant.id);
     db.participants = [...currentParticipant!];
+
     this.save();
   }
 
@@ -61,6 +68,7 @@ export class DbService {
     card.click = !card.click;
     card.idParticipant = participant!.id;
     participant.numbers = [card, ...participant.numbers];
+
     this.save();
 
   }
@@ -83,12 +91,11 @@ export class DbService {
     ];
   }
 
-  public getById(id: string) {
-    if (!this.Db()!.some(e => e.id === id)) {
-      throw new Error(`o elemento pesquisado com o id ${id} não existe`)
-    }
-    return this.Db()!.find(e => e.id === id);
-  }
+  public getById = (id: string): IDb =>
+    this.db().find(e => e.id === id)!;
+
+
+
 
 
 
