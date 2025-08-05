@@ -58,30 +58,21 @@
         border-top-left-radius: 5px;
         border-top-right-radius: 5px;
         height: 3rem;
-        font-size: 1.5rem;
+        font-size: 1.5em;
 
-        &:focus {
-          border: none;
-        }
+        &:focus {border: none;}
       }
 
-      button {
-        border-top-left-radius: 0;
-        border-top-right-radius: 0;
-      }
+      button { border-top-left-radius: 0; border-top-right-radius: 0;}
 
-      * {
-        border: none;
-        width: 70px;
-      }
+      * { border: none; width: 70px; }
     }
   }
 
   &.--footer {
     grid-area: footer;
     padding: .25rem;
-    // box-shadow: 0 0 5px 1px;
-    // border-radius: 5px;
+
     display: flex;
     gap: .25rem;
     overflow-y: auto;
@@ -90,18 +81,17 @@
 
 
     &::-webkit-scrollbar {
-      background-color: #000;
       width: 5px;
       height: 8px;
     }
 
     &::-webkit-scrollbar-thumb {
       background-color: rgba(0, 0, 0, 0.39);
-      border-radius: 10px;
-    }
+      border-radius: 10px;}
 
     .number-select {
-      background-color: var(--quaternary);
+      //  background-color: var(--quaternary);
+      background-color:#ccc;
       width: 20px;
       height: 20px;
       padding: 1rem;
@@ -118,16 +108,16 @@
   border-radius: 5px;
 
   &.--delete {
-    background-color: var(--trechary);
+    // background-color: var(--trechary);
   }
 
   &.--submit {
-    background-color: var(--primary);
+// background-color: var(--primary);
     height: 2rem;
   }
 
   &.--add {
-    background-color: var(--secondary);
+    // background-color: var(--secondary);
 
     &.--active {
       background-color: red;

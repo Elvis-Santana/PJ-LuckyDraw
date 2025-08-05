@@ -10,7 +10,7 @@
   border-radius: 50%;
   border: none;
 
-  font-size: .5rem;
+  font-size: .5em;
 
   &:active{
     transform: scale(.9);
@@ -32,9 +32,9 @@ form {
     border-radius: 2px;
   }
   input{
-    font-size: 1.1rem;
+    font-size: 1.1em;
     &::placeholder{
-      font-size:1rem;
+      font-size:1em;
     }
 
   }

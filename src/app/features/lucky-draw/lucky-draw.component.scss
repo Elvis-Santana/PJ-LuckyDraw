@@ -46,7 +46,7 @@
       height: 100%;
       border: none;
       // border-radius: 5px;
-      font-size: 1.5rem;
+      font-size: 1.5em;
       border-bottom: 2px solid #000;
 
       &:focus {
@@ -67,7 +67,7 @@
       border: none;
       min-width: auto;
       padding: .5rem;
-      font-size: 1.5rem;
+      font-size: 1.5em;
 
 
       &:disabled {
@@ -91,6 +91,7 @@
   grid-template-columns: repeat(10, 1fr);
   grid-template-rows: repeat(10, 1fr);
 
+
   flex-direction: row;
   flex-wrap: wrap;
 
@@ -99,13 +100,11 @@
 
   @media (min-width: 600px) {
 
-    // background-color: #d9e6ff;
 
   }
 
   @media (min-width: 1025px) {
 
-    // background-color: #ccd9ff;
 
   }
 
@@ -121,7 +120,6 @@
   padding: .5rem;
   width: 100%;
   align-content: start;
-  box-shadow: 0 0 2.5px 1px;
   border-radius: 5px;
 
   @media (min-width: 600px) {}
