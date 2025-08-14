@@ -15,7 +15,7 @@ export class DbService {
 
   constructor() {
     this.init();
-   
+
 
 
   }
@@ -33,15 +33,24 @@ export class DbService {
   private save = () => {
     const db = this.dbRyl();
     localStorage.setItem("db", JSON.stringify(db));
-    this.db.update(_=> [...db]);
+    this.db.update(_ => [...db]);
 
   }
 
 
   public add(draw: IDb) {
-    this.db.update(d => [draw,...d ]);
+    this.db.update(d => [draw, ...d]);
     this.save();
   }
+
+  public deleteSorteio(dbs: IDb[], db: IDb) {
+
+    dbs.splice(dbs.indexOf(db), 1);
+    this.save();
+
+  }
+
+
 
   public addParticipant(db: IDb, participant: IParticipants) {
     db.participants = [participant, ...(db.participants || [])];
@@ -62,6 +71,7 @@ export class DbService {
 
     this.save();
   }
+
 
   public addNumbers(participant: IParticipants, card: ILuckyDraw) {
 
@@ -91,8 +101,7 @@ export class DbService {
     ];
   }
 
-  public getById = (id: string): IDb =>
-    this.db().find(e => e.id === id)!;
+  public getById = (id: string): IDb => this.dbRyl().find(e => e.id === id)!;
 
 
 
