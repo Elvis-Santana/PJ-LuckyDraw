@@ -1,4 +1,7 @@
 export enum TypeLuckyDraw {
-  RifaNumerica,
-  SorteioPorNome
+  RifaNumerica =1,
+  SorteioPorNome =2
+
+
 }
+

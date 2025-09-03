@@ -1,0 +1,34 @@
+:host {
+  width: 100%;
+  position: relative;
+}
+:host .icon__container {
+  position: absolute;
+  width: 25px;
+  height: 25px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 50%;
+  top: -12.5px;
+  left: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+:host .icon__container .icon {
+  cursor: pointer;
+}
+:host .icon__container .icon:active {
+  transform: scale(0.9);
+}
+:host .icon__container .icon:hover {
+  transform: scale(1.1);
+}
+@media (min-width: 600px) {
+  :host {
+    flex-grow: 1;
+    flex-shrink: 1;
+    flex-basis: 200px;
+    flex-wrap: wrap;
+  }
+}/*# sourceMappingURL=card-draw.component.css.map */

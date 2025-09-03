@@ -1,28 +1,95 @@
 @let _participant = participant();
 
-
-<header  class="card-participants --hander">
+<!-- <header class="card-participants --hander">
   <h3>{{_participant.name}}</h3>
   <div>
 
     <button (click)="DeleteParticipant()" class="btn --delete">DELETE</button>
-    <button (click)="SelectParticipant(_participant)" [ngClass]="{'--active':participantActive()}"
-      class="btn --add">add</button>
+    <button (click)="SelectParticipant()" [ngClass]="{'--active':participantActive()}" class="btn --add">add</button>
   </div>
 </header>
 
 <section class="card-participants --body">
   <form role="form" [formGroup]="form">
-    <input type="number" name="number">
-    <button type="submit" class="btn --submit">ENTER</button>
+    <select formControlName="luckyDraw">
+      <option disabled [value]="null">select</option>
+
+      @for (item of card(); track $index) {
+        @if(!item.click){
+          <option [ngValue]="item">{{item.numberSelect}}</option>
+
+        }
+      }
+
+    </select>
+    <button (click)="addNumber()" type="button" class="btn --submit">ENTER</button>
 
   </form>
-</section>
+</section>-->
 
-<footer class="card-participants --footer">
+<!-- <footer class="card-participants --footer">
 
+  @if(_participant.numbers.length > 0){
   @for (item of _participant.numbers; track $index) {
   <p class="number-select">{{item.numberSelect}}</p>
 
   }
-</footer>
+  }@else {
+  <p class="placeholder"> </p>
+  }
+
+</footer> -->
+
+
+
+<app-card-layout classes="card-style-primary">
+
+  <app-card-hender>
+    <header class="card-participants --hander">
+      <h3 data-testid="participant-name" >{{_participant.name}}</h3>
+      <div>
+
+        <button data-testid="delete-participant" (click)="DeleteParticipant()" class="btn --delete">DELETE</button>
+        <button data-testid="select-participant"
+         (click)="SelectParticipant()" [ngClass]="{'--active':participantActive()}"
+          class="btn --add">add</button>
+      </div>
+    </header>
+  </app-card-hender>
+
+  <app-card-bady>
+    <section class="card-participants --body">
+      <form role="form" [formGroup]="form">
+        <select data-testid="select-number" formControlName="luckyDraw">
+          <option disabled [value]="null">select</option>
+
+          @for (item of card(); track $index) {
+          @if(!item.click){
+          <option [ngValue]="item">{{item.numberSelect}}</option>
+
+          }
+          }
+
+        </select>
+        <button data-testid="add-number" (click)="addNumber()" type="button" class="btn --submit">ENTER</button>
+
+      </form>
+    </section>
+  </app-card-bady>
+
+  <app-card-footer style="display: grid;">
+
+    <footer class="card-participants --footer">
+
+      @if(_participant.numbers.length > 0){
+      @for (item of _participant.numbers; track $index) {
+      <p  data-testid="number-select" class="number-select">{{item.numberSelect}}</p>
+
+      }
+      }@else {
+      <p class="placeholder"> </p>
+      }
+
+    </footer>
+  </app-card-footer>
+</app-card-layout>

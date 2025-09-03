@@ -6,13 +6,23 @@ export const routes: Routes = [
     children: [
       {
         path: '',
-        loadChildren: () => import('./features/home/router/router').then(m => m.routes)
+        loadChildren: () => import('./features/home/router').then(m => m.routes)
       },
       {
         path: 'lucky/:id',
 
-        loadChildren: () => import('./features/lucky-draw/router/router').then(m => m.routes)
+        loadChildren: () => import('./features/lucky-draw/router').then(m => m.routes)
+      },
+      {
+        path: 'random-drow',
+        loadChildren: () => import('./features/random-draw/router').then(m => m.routes)
+      },
+      {
+        path: '**',
+        redirectTo: '',
+        pathMatch: 'full'
       }
     ]
   }
 ];
+

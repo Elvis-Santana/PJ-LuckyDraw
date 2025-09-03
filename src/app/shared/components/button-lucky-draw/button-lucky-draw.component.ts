@@ -1,6 +1,6 @@
-import { Component, input, output } from '@angular/core';
-import ILuckyDraw from '../../interfaces/ILucky-draw';
-import { NgClass } from '@angular/common';
+import ILuckyDraw from "@/shered/interfaces/ILucky-draw";
+import { NgClass } from "@angular/common";
+import { Component, input, output } from "@angular/core";
 
 @Component({
   selector: 'app-button-lucky-draw',
@@ -15,7 +15,6 @@ export class ButtonLuckyDrawComponent {
   protected mark = output<ILuckyDraw>();
 
 
-  protected onMark() {
-    this.mark.emit(this.buttonLuckyDraw())
-  }
+  protected onMark = () => this.mark.emit(this.buttonLuckyDraw())
+
 }

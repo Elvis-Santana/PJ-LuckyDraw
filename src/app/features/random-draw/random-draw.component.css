@@ -1,0 +1,130 @@
+:host {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  padding: 0.5rem;
+}
+
+.conatiner__sorteios {
+  max-width: 1200px;
+  width: 100%;
+  height: 300px;
+}
+.conatiner__sorteios article {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+.conatiner__sorteios app-card-layout {
+  min-width: 250px;
+  min-height: 100px;
+  margin: 10px;
+  display: grid;
+  justify-items: center;
+}
+
+.conatiner__participantes {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 0.5rem;
+  min-height: 200px;
+  max-width: 1200px;
+  height: auto;
+  width: 100%;
+}
+.conatiner__participantes .participantes {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  overflow-y: auto;
+}
+.conatiner__participantes .participantes app-card-layout {
+  animation-name: spin;
+  animation-timing-function: ease-in-out;
+  animation-duration: 0.5s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  width: 150px;
+  font-size: 1.2em;
+  height: 150px;
+  margin: 10px;
+  border-radius: 50%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  padding: 0.25rem;
+}
+.conatiner__participantes .participantes app-card-layout app-card-hender,
+.conatiner__participantes .participantes app-card-layout app-card-bady {
+  text-align: center;
+}
+
+.conatiner__vencedor {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.conatiner__vencedor .showVector {
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation-name: spin;
+  animation-timing-function: ease-in-out;
+  animation-duration: 0.5s;
+  width: 150px;
+  height: 150px;
+}
+.conatiner__vencedor .showVector p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 3em;
+}
+
+@keyframes spin {
+  0% {
+    width: 0px;
+    height: 0px;
+  }
+  100% {
+    width: 150px;
+    height: 150px;
+  }
+}
+.conatiner__btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+button {
+  box-sizing: border-box;
+  max-width: 200px;
+  width: 100%;
+  height: 50px;
+  border: none;
+  border-radius: 5px;
+  font-size: 2em;
+  font-family: "Work Sans", sans-serif;
+  text-transform: uppercase;
+  transition: 0.1s transform;
+}
+button:hover {
+  transform: scale(1.05);
+}
+button:active {
+  transform: scale(0.95);
+}/*# sourceMappingURL=random-draw.component.css.map */

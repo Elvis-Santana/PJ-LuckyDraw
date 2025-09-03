@@ -1,10 +1,11 @@
-import { effect, inject, Injectable, signal, Signal } from '@angular/core';
-import ILuckyDraw from '../../../../shared/interfaces/ILucky-draw';
+
+import { IDb } from '@/shered/interfaces/IDb';
+import ILuckyDraw from '@/shered/interfaces/ILucky-draw';
+import { IParticipants, ParticipantBase, participantNumber } from '@/shered/interfaces/IParticipants';
+import { DbService } from '@/shered/services/db/db.service';
+import { Injectable, signal, inject, effect } from '@angular/core';
 import { v4 as uuid } from 'uuid';
-import { IParticipants } from '../../../../shared/interfaces/IParticipants';
-import { DbService } from '../../../../shared/services/db/db.service';
-import { IDb } from '../../../../shared/interfaces/IDb';
-import { of } from 'rxjs';
+
 
 @Injectable({
   providedIn: 'root'
@@ -17,10 +18,10 @@ export class LuckyDrawService {
   private _cards = signal<ILuckyDraw[]>([]);
   public readonly cards = this._cards.asReadonly();
 
-  private _participante = signal<IParticipants | null>(null);
+  private _participante = signal<ParticipantBase | null>(null);
   public readonly participante = this._participante.asReadonly();
 
-  private _participants = signal<IParticipants[]>([]);
+  private _participants = signal<ParticipantBase[]>([]);
   public readonly participants = this._participants.asReadonly();
 
 
@@ -29,8 +30,9 @@ export class LuckyDrawService {
 
 
   constructor() {
+
     effect(() => {
-      if (this.dbService.dbRyl())
+      if (this.dbService.DB())
         this._participants.set(this._sorteioAtual()?.participants!);
 
     })
@@ -44,43 +46,44 @@ export class LuckyDrawService {
   }
 
 
-
-
-  public setParticipant = (participant: IParticipants) =>
-    this.dbService.addParticipant(this.sorteioAtual()!, participant);
+  public addParticipant = (participant: ParticipantBase) =>{
 
 
 
-  public setSelectedParticipant = (p: IParticipants | null) => this._participante.set(p);
+     this.dbService.addParticipant(this.sorteioAtual()!, participant);
+  }
 
 
 
-  public validateCardSelection(card: ILuckyDraw) {
-    const el = this._participante()!;
+  public setSelectedParticipant = (p: ParticipantBase | null) =>
+    this._participante.set(p);
+
+  public deleteParticipant = (participant: ParticipantBase) =>
+    this.dbService.deleteParticipant(this._sorteioAtual()!, participant);
+
+  public validateCardSelection(card: ILuckyDraw, participant?: ParticipantBase) {
+    const el = participant ?? this._participante()!;
     const existe = el.numbers.some(number => number.idNumberSelect == card.idNumberSelect);
     return { el, existe };
   }
 
-  public addNumberEmParticipant(card: ILuckyDraw, participant: IParticipants) {
+  public addNumberEmParticipant(card: ILuckyDraw, participant: ParticipantBase) {
     if (card.idParticipant)
-      return
+      return;
 
-    this.dbService.addNumbers(participant, card);
+    this.dbService.addNumbers(this.sorteioAtual()!, participant, card);
 
   }
 
-  public resetCardSelection(existe: boolean, card: ILuckyDraw, participant: IParticipants) {
+  public resetCardSelection(existe: boolean, card: ILuckyDraw, participant: ParticipantBase) {
     if (existe && card.idParticipant == participant.id) {
       participant.numbers = participant.numbers.filter(e => e.idNumberSelect !== card.idNumberSelect);
-
-      this.dbService.selectionCard(participant, card);
-
+      this.dbService.selectionCard(this.sorteioAtual()!, participant, card);
     }
 
   }
 
-  public deleteParticipant = (participant: IParticipants) =>
-    this.dbService.deleteParticipant(this._sorteioAtual()!, participant);
+
 
 
 }

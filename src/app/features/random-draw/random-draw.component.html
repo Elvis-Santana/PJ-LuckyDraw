@@ -1,0 +1,50 @@
+<section class="conatiner__sorteios">
+
+
+  <article>
+    @for (item of db(); track $index) {
+
+    <app-card-layout>
+      <app-card-hender>
+        <p>{{item.name}}</p>
+      </app-card-hender>
+      <app-card-bady>
+        <button (click)="randomDrawService.selectSorteio(item)">select</button>
+      </app-card-bady>
+    </app-card-layout>
+
+    }
+  </article>
+
+
+</section>
+
+<section class="conatiner__participantes">
+  <article class="participantes">
+    @for (item of randomDrawService.currentParticipantsReadonly(); track $index) {
+
+    <app-card-layout>
+      <app-card-hender>
+        <p>{{item.name}}</p>
+      </app-card-hender>
+      <app-card-bady>
+        $ {{item.gasto}}
+
+      </app-card-bady>
+    </app-card-layout>
+    }
+  </article>
+
+  <article class="conatiner__vencedor">
+    <div class="showVector">
+      <p>{{randomDrawService.viewRandom()}}</p>
+    </div>
+  </article>
+  <p class="winn">{{randomDrawService.winningReadonly()?.name}}</p>
+
+  <div class="conatiner__btn">
+
+    <button [disabled]="randomDrawService.isDisabled()" (click)="onEventSortear()">sortear</button>
+  </div>
+</section>
+

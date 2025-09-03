@@ -7,6 +7,7 @@
     </h2>
   </div>
 
+
 </section>
 
 
@@ -15,19 +16,12 @@
 <section class="container_home --parte2">
 
   @for (item of card_exemple(); track $index) {
-    <app-card-example-function [card]="item"></app-card-example-function>
+  <app-card-example-function [card]="item"></app-card-example-function>
 
   }
-
-
-
-
-
 </section>
-<!-- <hr class="hr_1"> -->
 
 
-@if(typeLuckyDraw()==null ){
 <section class="escolher">
   <h2 class="title_home_1">Qual tipo de sorteio você quer ?</h2>
 
@@ -35,7 +29,7 @@
 
 
     @for (item of cardTypeSelect(); track $index) {
-    <app-card-type-select [cardType]="item" (selectType)="oneEventSelectType($event)" />
+    <app-card-type-select [cardType]="item" (selectType)="onEventSelectType($event)" />
     }
 
 
@@ -43,6 +37,12 @@
 
 
 </section>
+
+
+@if(this.typeLuckyDraw()){
+  <app-config-lucky-draw (typeLuckyDrawResert)="onEventResertTypeLuckyDraw()" [typeLuckyDraw]="typeLuckyDraw()!" />
+
+}
 
 <section class="escolher">
   <h2>Lista de sorteios</h2>
@@ -50,15 +50,9 @@
   <article class="container_escolher_card">
 
     @for (item of db(); track $index) {
-    <app-card-draw [draw]="item"></app-card-draw>
+    <app-card-draw [draw]="item" (deleteSorteio)="onEventDeleteSorteio($event)"></app-card-draw>
 
     }
   </article>
 
 </section>
-
-}@else {
-<app-config-lucky-draw (typeLuckyDrawResert)="eventResertTypeLuckyDraw()"
-  [typeLuckyDraw]="typeLuckyDraw()!" />
-
-}

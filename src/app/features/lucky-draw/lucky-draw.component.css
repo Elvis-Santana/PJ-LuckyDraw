@@ -1,0 +1,84 @@
+.container__form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+:host {
+  width: 100%;
+  height: 100%;
+  align-items: start;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: 1fr;
+  padding: 1rem;
+  gap: 1rem;
+}
+@media (min-width: 600px) {
+  :host {
+    width: 80%;
+  }
+}
+@media (min-width: 1025px) {
+  :host {
+    grid-template-columns: 2fr 1.5fr;
+  }
+}
+
+.container__form {
+  gap: 0.5rem;
+}
+.container__form .form__ {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 3fr auto;
+}
+.container__form .form__ .form__group {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+.container__form .form__ .participantName {
+  width: 100%;
+  height: 100%;
+  border: none;
+  font-size: 1.5em;
+  border-bottom: 2px solid #000;
+}
+.container__form .form__ .participantName:focus {
+  outline: none;
+}
+.container__form .form__ button[type=submit] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50px;
+  border: none;
+  min-width: auto;
+  padding: 0.5rem;
+  font-size: 1.5em;
+}
+.container__form .form__ button[type=submit]:disabled {
+  background-color: #ccc;
+}
+
+.container__button-lucky-draw {
+  display: flex;
+  justify-content: center;
+  align-items: start;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+.container__participantes {
+  gap: 0.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex: 550px 1 1;
+  flex-direction: row;
+  flex-wrap: wrap;
+  padding: 0.5rem;
+  width: 100%;
+  align-content: start;
+  border-radius: 5px;
+}/*# sourceMappingURL=lucky-draw.component.css.map */

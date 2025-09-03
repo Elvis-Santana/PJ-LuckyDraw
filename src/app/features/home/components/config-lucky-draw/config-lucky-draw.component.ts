@@ -1,42 +1,66 @@
-import { Component, inject, input, output } from '@angular/core';
-import { TypeLuckyDraw } from '../../../../shared/enums/Type-lucky-draw';
-import { Router } from '@angular/router';
-import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
-import { DbService } from '../../../../shared/services/db/db.service';
-import { v4 as uuid } from 'uuid';
-import { IDb } from '../../../../shared/interfaces/IDb';
+import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
+import { IDb } from "@/shered/interfaces/IDb";
+import { DbService } from "@/shered/services/db/db.service";
+import { ViewportScroller } from "@angular/common";
+import { Component, inject, input, output, effect } from "@angular/core";
+import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
+import { MatIconModule } from "@angular/material/icon";
+import { v4 as uuid, validate } from 'uuid';
+
 
 @Component({
   selector: 'app-config-lucky-draw',
-  imports: [ReactiveFormsModule],
+  host: {
+    id: 'form'
+  },
+  imports: [ReactiveFormsModule, MatIconModule],
   templateUrl: './config-lucky-draw.component.html',
   styleUrl: './config-lucky-draw.component.scss'
 })
 export class ConfigLuckyDrawComponent {
 
-  dbService = inject(DbService)
+  public dbService = inject(DbService);
   protected cardType = TypeLuckyDraw;
   public typeLuckyDraw = input<TypeLuckyDraw>();
   public typeLuckyDrawResert = output();
+  private viewportScroller = inject(ViewportScroller);
 
-  private readonly router = inject(Router);
+  constructor() {
+    effect(() => {
+
+      if (this.typeLuckyDraw()) this.viewportScroller.scrollToAnchor('form');
+
+    })
+  }
 
   protected form = new FormGroup({
-    quantity: new FormControl<number>(0),
-    name: new FormControl<string>('')
+    quantity: new FormControl<number>(1, [Validators.required, Validators.min(1)]),
+    name: new FormControl<string>('', [Validators.required]),
+    valorUnidade: new FormControl<number>(1, [Validators.required, Validators.min(1)])
   })
 
 
-  protected nav = () => {
+  protected onEventCreateLuckyDraw = () =>
+    this.typeLuckyDraw() == TypeLuckyDraw.RifaNumerica
+      ? this.onAddSorteioModoNumber()
+      : this.onAddSorteioModoName();
+
+
+  private onAddSorteioModoNumber = () => {
+    if (this.form.invalid) { console.error("Formulário inválido"); return; }
     let db: IDb = {
       id: uuid(),
       name: this.form.get('name')?.value!,
       typeLuckyDraw: this.typeLuckyDraw()!,
       quantity: this.form.get('quantity')?.value!,
       luckyDraws: [],
-      participants: []
+      participants: [],
+      total: 0,
+      valorUnidade: this.form.get('valorUnidade')?.value!,
+
 
     }
+
 
     for (var i = 0; i < this.form.get('quantity')?.value!; i++) {
       db.luckyDraws?.push({
@@ -46,30 +70,28 @@ export class ConfigLuckyDrawComponent {
         idParticipant: ''
       })
     }
-    this.dbService.add(db)
 
-    // if (this.typeLuckyDraw() == TypeLuckyDraw.SorteioPorNome) {
-    //   // this.router.navigate(['lucky', this.typeLuckyDraw()]);
-    //   // this.dbService().add(db)
-    //   // console.log(db)
-    // }
+    this.dbService.add(db);
+    this.typeLuckyDrawResert.emit();
 
-    // else {
+  }
+
+  private onAddSorteioModoName = () => {
+    if (this.form.invalid) { console.error("Formulário inválido"); return; }
+    let db: IDb = {
+      id: uuid(),
+      name: this.form.get('name')?.value!,
+      typeLuckyDraw: this.typeLuckyDraw()!,
+      quantity: 0,
+      luckyDraws: [],
+      participants: [],
+      total: 0,
+      valorUnidade: this.form.get('valorUnidade')?.value!,
 
 
-
-    //   //  this.dbService().add(db)
-
-    //   // this.router.navigate(
-    //   //   ['lucky', this.typeLuckyDraw()],
-    //   //   {
-    //   //     queryParams:
-    //   //     {
-    //   //       quantity: this.form.get('quantity')?.value!
-    //   //     }
-    //   //   }
-    //   // );
-    // }
+    }
+    this.dbService.add(db);
+    this.typeLuckyDrawResert.emit();
 
 
   }

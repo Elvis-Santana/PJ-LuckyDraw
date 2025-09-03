@@ -14,6 +14,7 @@ describe('ButtonLuckyDrawComponent', () => {
   const participants: IParticipants = {
     id: uuid(),
     name: "name",
+    gasto: 0,
     numbers: [
 
     ]

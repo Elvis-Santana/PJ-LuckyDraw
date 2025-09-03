@@ -1,6 +1,6 @@
-@let _buttonLuckyDraw = buttonLuckyDraw();
 
 
-<button data-testid="button-test-mark-number" [ngClass]="{'clicked':_buttonLuckyDraw.click}" (click)="onMark()">
-  {{_buttonLuckyDraw.numberSelect}}
+
+<button data-testid="button-test-mark-number" [ngClass]="{'clicked': buttonLuckyDraw().click}" (click)="onMark()">
+  {{ buttonLuckyDraw().numberSelect}}
 </button>

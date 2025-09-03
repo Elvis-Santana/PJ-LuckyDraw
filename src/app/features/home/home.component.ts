@@ -1,20 +1,19 @@
-import { Component, inject, signal } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import ILuckyDraw from '../../shared/interfaces/ILucky-draw';
-import { CardTypeSelectComponent } from "./components/card-type-select/card-type-select.component";
-import { TypeLuckyDraw } from '../../shared/enums/Type-lucky-draw';
-import { ConfigLuckyDrawComponent } from "./components/config-lucky-draw/config-lucky-draw.component";
-import ICardTypeSelect from './interfaces/ICard-Type-Select';
-import { DbService } from '../../shared/services/db/db.service';
-import { CardDrawComponent } from "./components/card-draw/card-draw.component";
+import { CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent } from "@/shered/card-layout/card-layout.component";
+import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
+import { IDb } from "@/shered/interfaces/IDb";
+import { DbService } from "@/shered/services/db/db.service";
+import { Component, signal, inject } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
+import { CardDrawComponent } from "./components/card-draw/card-draw.component";
 import { CardExampleFunctionComponent, ICard_example_function } from "./components/card-example-function/card-example-function.component";
-import { AsyncPipe } from '@angular/common';
+import { CardTypeSelectComponent } from "./components/card-type-select/card-type-select.component";
+import { ConfigLuckyDrawComponent } from "./components/config-lucky-draw/config-lucky-draw.component";
+import ICardTypeSelect from "./interfaces/ICard-Type-Select";
 
 
 @Component({
   selector: 'app-home',
-  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent,AsyncPipe],
+  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent, CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })
@@ -52,7 +51,7 @@ export class HomeComponent {
 
   protected dbService = inject(DbService);
 
-  public db = this.dbService.dbRyl;
+  public readonly db = this.dbService.DB;
   protected typeLuckyDraw = signal<TypeLuckyDraw | null>(null);
   protected cardTypeSelect = signal<ICardTypeSelect[]>([
     {
@@ -69,12 +68,24 @@ export class HomeComponent {
   ])
 
 
-  public oneEventSelectType(cardTypeSelect: ICardTypeSelect) {
+
+  public onEventSelectType = (cardTypeSelect: ICardTypeSelect) => {
+
+
     this.typeLuckyDraw.set(cardTypeSelect.Type);
+
 
   }
 
-  public eventResertTypeLuckyDraw = () => this.typeLuckyDraw.set(null);
+
+  public onEventResertTypeLuckyDraw = () =>
+    this.typeLuckyDraw.set(null);
+
+
+  public onEventDeleteSorteio = (db: IDb) =>
+    this.dbService.deleteSorteio(this.db(), db);
+
+
 
 
 }

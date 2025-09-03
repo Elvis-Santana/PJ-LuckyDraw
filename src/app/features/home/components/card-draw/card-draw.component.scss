@@ -1,30 +1,39 @@
-@use 'variables.scss' as *;
+$icon__containeSize: 25px;
 
 
 :host {
-
-
-  display: grid;
-  height: auto;
   width: 100%;
+  position: relative;
 
 
-  border-radius: 5px;
-  padding: .5rem;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-
-  h3,
-  p {
-    word-break: break-all;
-  }
-
-  button {
-    border: none;
-    padding: .5rem;
+  .icon__container {
+    position: absolute;
+    width: $icon__containeSize;
+    height: $icon__containeSize;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #fff;
+    border-radius: 50%;
+    top: calc(-25px/2);
+    left: 0;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-    border-radius: 5px;
 
+
+    .icon {
+      cursor: pointer;
+
+      &:active {
+        transform: scale(0.9);
+      }
+
+      &:hover {
+        transform: scale(1.1);
+      }
+    }
   }
+
+
 
   @media (min-width: 600px) {
     flex-grow: 1;
@@ -33,9 +42,7 @@
     flex-wrap: wrap;
   }
 
-  @media (min-width: 1024px) {}
-
-
 
 
 }
+

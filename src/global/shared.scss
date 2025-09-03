@@ -1,35 +1,11 @@
 @use 'variables.scss' as *;
 
 
-// .shared-card-default {
+button.btn_primary {
+  border: none;
+  padding: .5rem;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  width: 100%;
 
-//   display: grid;
-//   height: auto;
-//   width: 100%;
-
-
-
-//   border-radius: 5px;
-//   padding: .5rem;
-//   box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-//   background-color: $bg-base;
-
-//   button {
-//     border: none;
-//     padding: .5rem;
-//     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-//     border-radius: 5px;
-
-//   }
-
-//   @media (min-width: 600px) {
-//     flex-grow: 1;
-//     flex-shrink: 1;
-//     flex-basis: 200px;
-//     flex-wrap: wrap;
-//   }
-
-//   @media (min-width: 1024px) {}
-
-// }
-
+}

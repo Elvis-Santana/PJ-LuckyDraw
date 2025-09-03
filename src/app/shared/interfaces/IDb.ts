@@ -1,15 +1,20 @@
 import { TypeLuckyDraw } from "../enums/Type-lucky-draw";
 import ILuckyDraw from "./ILucky-draw";
-import { IParticipants } from "./IParticipants";
+import { IParticipants, ParticipantBase } from "./IParticipants";
 
-export interface Draw {
-
+export interface Name {
+  idNameSelect: string;
+  name: string;
+  idParticipant?: string;
 }
 export interface IDb {
   id: string;
   name: string;
-  typeLuckyDraw: TypeLuckyDraw
+  typeLuckyDraw: TypeLuckyDraw;
   quantity?: number;
-  participants?: Array<IParticipants>;
-  luckyDraws?: Array<ILuckyDraw>
+  // names?:Array<Name>;
+  participants?: Array<ParticipantBase>;
+  luckyDraws?: Array<ILuckyDraw>;
+  valorUnidade: number;
+  total:number;
 }

@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { LuckyDrawComponent } from './lucky-draw.component';
+import { RouterTestingModule } from '@angular/router/testing';
 
 describe('LuckyDrawComponent', () => {
   let component: LuckyDrawComponent;
@@ -8,7 +9,7 @@ describe('LuckyDrawComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [LuckyDrawComponent]
+      imports: [LuckyDrawComponent,RouterTestingModule]
     })
     .compileComponents();
 

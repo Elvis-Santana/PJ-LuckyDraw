@@ -1,0 +1,15 @@
+:host {
+  width: 100px;
+  height: 100px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  padding: 0.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+}
+:host.card-style-primary {
+  display: grid;
+  height: 100%;
+  grid-template-rows: auto auto 3rem;
+}/*# sourceMappingURL=card-layout.component.css.map */

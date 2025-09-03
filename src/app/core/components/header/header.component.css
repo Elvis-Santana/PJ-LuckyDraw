@@ -1,0 +1,58 @@
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 5rem;
+  position: fixed;
+  background-color: var(--primary);
+  z-index: 100;
+}
+@media (min-width: 600px) {
+  :host {
+    height: 4rem;
+  }
+}
+
+header {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  align-items: center;
+  justify-items: center;
+  height: auto;
+  width: 100%;
+  max-width: 1200px;
+}
+header h1 {
+  text-transform: uppercase;
+  text-align: center;
+  color: #fff;
+}
+@media (min-width: 600px) {
+  header {
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 1fr;
+    height: 3.5rem;
+  }
+}
+nav {
+  display: flex;
+  width: 100%;
+}
+nav ul {
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  text-align: center;
+  list-style: none;
+  flex-direction: row;
+  justify-content: space-evenly;
+  font-size: 1.5em;
+  font-weight: 500;
+}
+nav ul a[role=link] {
+  color: #fff;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: clamp(1em, 2.5vw, 1.5em);
+}/*# sourceMappingURL=header.component.css.map */

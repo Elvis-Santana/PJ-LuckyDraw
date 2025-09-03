@@ -1,3 +1,21 @@
-  <h3>{{cardType().Title}}</h3>
-  <p>{{cardType().Description}}</p>
-  <button  data-testId="input-test-event-select-type" (click)="onEventSelectType()">Escolher</button>
+
+
+
+
+<app-card-layout classes="card-style-primary">
+  <app-card-hender>
+    <h3>{{cardType().Title}}</h3>
+  </app-card-hender>
+
+  <app-card-bady>
+    <p>{{cardType().Description}}</p>
+  </app-card-bady>
+
+  <app-card-footer>
+    <button class="btn_primary" data-testId="input-test-event-select-type" (click)="onEventSelectType()">Escolher</button>
+
+  </app-card-footer>
+
+
+
+</app-card-layout>

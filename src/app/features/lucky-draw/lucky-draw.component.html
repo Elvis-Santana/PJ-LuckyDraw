@@ -1,17 +1,20 @@
-
-
-<article  class="container__button-lucky-draw">
+@if(this.typeLuckyDraw() ==TypeLuckyDraw.RifaNumerica){
+<article class="container__button-lucky-draw">
   @for (item of cards(); track $index) {
   <app-button-lucky-draw [buttonLuckyDraw]="item" (mark)="onMarkCard($event)" />
 
   }
 
 </article>
+}
+
+
 
 <section class="container__form">
   <form class="form__" [formGroup]="form" role="form" (ngSubmit)="addParticipant()">
     <div class="form__group">
-      <input class="participantName" type="text" name="" id="" placeholder="digite seu nome" formControlName="participantName">
+      <input class="participantName" type="text" name="" id="" placeholder="digite seu nome"
+        formControlName="participantName">
     </div>
 
 
@@ -24,14 +27,37 @@
 
   <article class="container__participantes">
     @for (item of participants(); track $index) {
+
+    @if(this.typeLuckyDraw() ==TypeLuckyDraw.RifaNumerica){
     <app-card-participants
+      [card]="cards()"
+      (mark)="onMarkCardParticipant($event.participants,$event.luckyDraw)"
       [participantActive]="item===participant()"
-      (select)="onSelectParticipant($event)"
-      (participantDelete)="onDeleteParticipant($event)"
-      [participant]="item"
-    />
+      (select)="onSelectParticipant($event)" [max]="cards().length"
+      (participantDelete)="onDeleteParticipant($event)" [participant]="item" />
+    }@else {
+
+    <app-card-layout [classes]="'card-style-secondary'">
+      <app-card-hender>
+        <p class="card__name">{{item.name}}</p>
+      </app-card-hender>
+      <app-card-bady>
+
+        <button (click)="onDeleteParticipant(item)" type="button" class="btn_primary">
+          <mat-icon >delete</mat-icon>
+
+        </button>
+
+      </app-card-bady>
+    </app-card-layout>
+
+    }
+
 
     }
   </article>
+
+
+
 
 </section>

@@ -1,0 +1,42 @@
+@media (min-width: 600px) {
+  :host {
+    margin-bottom: 2rem;
+  }
+}
+
+.card_example_function {
+  display: grid;
+  border-radius: 5px;
+  padding: 0.5rem;
+  gap: 1rem;
+  max-width: 1200px;
+  grid-template-areas: "heade " "body" "img ";
+}
+@media (min-width: 600px) {
+  .card_example_function {
+    grid-template-areas: "heade    img" "body  img" "body  img";
+  }
+}
+.card_example_function .card_example_function_header {
+  grid-area: heade;
+  justify-content: end;
+  display: flex;
+  flex-direction: column;
+  border-radius: 5px;
+  font-size: clamp(1em, 2.5vw, 2em);
+}
+.card_example_function .card_example_function_body {
+  grid-area: body;
+}
+.card_example_function .card_example_function_img {
+  justify-self: center;
+  grid-area: img;
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+     object-fit: cover;
+}
+.card_example_function p {
+  text-align: start;
+  font-size: 1em;
+}/*# sourceMappingURL=card-example-function.component.css.map */

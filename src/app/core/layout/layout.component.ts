@@ -1,6 +1,6 @@
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, inject, viewChild, Renderer2, effect, computed } from '@angular/core';
 import { HeaderComponent } from "../components/header/header.component";
-import { FooterComponent } from "../components/footer/footer.component";
+import { FooterComponent } from "@/core/components/footer/footer.component";
 
 @Component({
   selector: 'app-layout',
@@ -9,5 +9,15 @@ import { FooterComponent } from "../components/footer/footer.component";
   styleUrl: './layout.component.scss'
 })
 export class LayoutComponent {
+
+
+
+
+
+  constructor() {
+
+  }
+
+
 
 }

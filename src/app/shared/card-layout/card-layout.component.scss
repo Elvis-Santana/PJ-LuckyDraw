@@ -1,0 +1,36 @@
+:host {
+  width: 100px;
+  height: 100px;
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+  border-radius: 5px;
+  padding: .5rem;
+  width: 100%;
+  box-sizing: border-box;
+  height: auto;
+  gap: .5rem;
+
+
+  &.card-style-primary {
+    display: grid;
+    height: 100%;
+    grid-template-rows: auto auto 3rem;
+
+
+  }
+
+  &.card-style-secondary {
+    display: grid;
+    height: auto;
+
+
+
+  }
+
+  &.card-style-tertiary {}
+
+
+
+
+
+
+}
