@@ -5,7 +5,6 @@ $icon__containeSize: 25px;
   width: 100%;
   position: relative;
 
-
   .icon__container {
     position: absolute;
     width: $icon__containeSize;
@@ -18,7 +17,6 @@ $icon__containeSize: 25px;
     top: calc(-25px/2);
     left: 0;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-
 
     .icon {
       cursor: pointer;
@@ -33,7 +31,11 @@ $icon__containeSize: 25px;
     }
   }
 
-
+  .card__draw {
+    display: grid;
+    height: 100%;
+    grid-template-rows: 1fr auto;
+  }
 
   @media (min-width: 600px) {
     flex-grow: 1;
@@ -45,4 +47,3 @@ $icon__containeSize: 25px;
 
 
 }
-
