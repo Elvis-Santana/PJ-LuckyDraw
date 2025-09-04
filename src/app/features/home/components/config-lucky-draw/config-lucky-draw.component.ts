@@ -2,7 +2,7 @@ import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
 import { IDb } from "@/shered/interfaces/IDb";
 import { DbService } from "@/shered/services/db/db.service";
 import { ViewportScroller } from "@angular/common";
-import { Component, inject, input, output, effect } from "@angular/core";
+import { Component, inject, input, output, effect, computed } from "@angular/core";
 import { ReactiveFormsModule, FormGroup, FormControl, Validators } from "@angular/forms";
 import { MatIconModule } from "@angular/material/icon";
 import { v4 as uuid, validate } from 'uuid';
@@ -25,6 +25,7 @@ export class ConfigLuckyDrawComponent {
   public typeLuckyDrawResert = output();
   private viewportScroller = inject(ViewportScroller);
 
+
   constructor() {
     effect(() => {
 
@@ -34,9 +35,9 @@ export class ConfigLuckyDrawComponent {
   }
 
   protected form = new FormGroup({
-    quantity: new FormControl<number>(1, [Validators.required, Validators.min(1)]),
+    quantity: new FormControl<number>(0, [Validators.required, Validators.min(1)]),
     name: new FormControl<string>('', [Validators.required]),
-    valorUnidade: new FormControl<number>(1, [Validators.required, Validators.min(1)])
+    valorUnidade: new FormControl<number>(0, [Validators.required, Validators.min(1)])
   })
 
 
@@ -77,7 +78,9 @@ export class ConfigLuckyDrawComponent {
   }
 
   private onAddSorteioModoName = () => {
-    if (this.form.invalid) { console.error("Formulário inválido"); return; }
+
+  
+    if (this.form.get('name')?.invalid || this.form.get('valorUnidade')?.invalid) { console.error("Formulário inválido"); return; }
     let db: IDb = {
       id: uuid(),
       name: this.form.get('name')?.value!,

@@ -3,5 +3,6 @@ export enum TypeLuckyDraw {
   SorteioPorNome =2
 
 
+
 }
 
