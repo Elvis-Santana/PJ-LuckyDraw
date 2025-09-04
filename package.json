@@ -2,8 +2,8 @@
   "name": "pj-lucky-draw",
   "version": "0.0.0",
   "scripts": {
-    "ng": "ng --host 192.168.0.104",
-    "start": "ng serve -o --port 1200 --host 192.168.0.104",
+    "ng": "ng ",
+    "start": "ng serve -o",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "jest"
