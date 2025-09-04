@@ -47,7 +47,7 @@ form {
 }
 
 .form-group {
-  margin-top: .5rem;
+  margin-top: 1rem;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -63,13 +63,12 @@ form {
 input {
   width: 100%;
   border: none;
-  padding: .5rem;
-  border-top-left-radius: 10px;
-  border-top-right-radius: 10px;
+  margin-top: .5rem;
+  border-radius: 3px;
 
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+
   border-bottom: 3px solid rgba(0, 0, 0, 0.2);
-  font-size: 1.1em;
+  font-size: 1.5em;
   background: transparent;
 
   &::placeholder {
@@ -92,5 +91,14 @@ button {
   text-transform: uppercase;
   margin-top: .5rem;
   width: auto;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:active {
+    transform: scale(.9);
+  }
+
 
 }

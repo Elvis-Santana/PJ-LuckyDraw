@@ -55,11 +55,6 @@ export class CardFooterComponent {
 
 @Component({
   selector: 'app-card-layout',
-  host: {
-    '[class]': 'this.classes()',
-
-
-  },
   imports: [],
 
   template: `
@@ -83,7 +78,6 @@ export class CardFooterComponent {
 })
 export class CardLayoutComponent {
 
-  classes = input<'card-default' | 'card-style-primary' | 'card-style-secondary' | 'card-style-tertiary'>('card-default');
 
 
 

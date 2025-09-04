@@ -18,7 +18,7 @@ export interface IWinning {
 })
 export class RandomDrawService {
 
-  private selectedDraw = signal<IDb | null>(null);
+  private db = signal<IDb | null>(null);
   private eligibleTickets = signal<ILuckyDraw[]>([]);
   private currentParticipants = signal<ParticipantBase[]>([]);
   private winning = signal<ParticipantBase | null>(null)
@@ -28,7 +28,7 @@ export class RandomDrawService {
   private click = signal<boolean>(false);
 
 
-  public readonly selectedDrawReadonly = this.selectedDraw.asReadonly();
+  public readonly dbReadonly = this.db.asReadonly();
   public readonly eligibleTicketsReadonly = this.eligibleTickets.asReadonly();
   public readonly currentParticipantsReadonly = this.currentParticipants.asReadonly();
   public readonly winningReadonly = this.winning.asReadonly();
@@ -36,7 +36,7 @@ export class RandomDrawService {
   public readonly winningNameTicketReadonly = this.winningNameTicket.asReadonly();
 
 
-  public setSelectedDraw = (db: IDb | null) => this.selectedDraw.set(db);
+  public setDb = (db: IDb | null) => this.db.set(db);
   public setEligibleTickets = (luckyDraw: ILuckyDraw[]) => this.eligibleTickets.set(luckyDraw);
   public setCurrentParticipants = (participant: ParticipantBase[]) => this.currentParticipants.set(participant);
 
@@ -44,14 +44,12 @@ export class RandomDrawService {
   public setWinningNumberTicket = (luckyDraw: ILuckyDraw | null) => this.winningNumberTicket.set(luckyDraw);
   public setWinningNameTicket = (participant: ParticipantBase | null) => this.winningNameTicket.set(participant);
 
-  public viewRandom = computed(() => this.selectedDrawReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica
+  public viewRandom = computed(() => this.dbReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica
     ? this.winningNumberTicketReadonly()?.numberSelect
     : this.winningNameTicket()?.name
   )
-  public isDisabled = computed(() => {
 
-    return this.click() || this.selectedDrawReadonly() === null
-  });
+  public isDisabled = computed(() => this.click() || this.dbReadonly() === null);
 
   private event$ = new Subject<void>()
   private destroy$ = new Subject<void>();
@@ -67,15 +65,15 @@ export class RandomDrawService {
       // console.error("inalid")
       return;
     }
-    this.setSelectedDraw(d);
+    this.setDb(d);
     this.setCurrentParticipants(d.participants || []);
     this.setEligibleTickets(d.luckyDraws!.filter(x => x.click) || [])
   };
 
   public Sortear = () => this.event$.pipe(
     takeUntil(this.destroy$),
-    tap(_ => this.click.set(true)),
-    switchMap(_ => this.precesso(),
+    tap(() => this.click.set(true)),
+    switchMap(() => this.precesso(),
     )
   ).subscribe(this.setWinning)
 
@@ -90,15 +88,14 @@ export class RandomDrawService {
 
 
   public selectWinning = (): void => {
-    if (this.selectedDrawReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica)
-      this.WinNumber();
-    else
+    this.dbReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica ?
+      this.WinNumber() :
       this.WinName();
   }
 
 
   private getWinnger = (): ParticipantBase => this.currentParticipantsReadonly().find(p =>
-    this.selectedDrawReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica
+    this.dbReadonly()?.typeLuckyDraw === TypeLuckyDraw.RifaNumerica
       ? this.winningNumberTicketReadonly()?.idParticipant === p.id
       : p.id === this.winningNameTicketReadonly()?.id
   )!;
@@ -106,7 +103,7 @@ export class RandomDrawService {
 
 
   public reset = () => {
-    this.setSelectedDraw(null);
+    this.setDb(null);
     this.setEligibleTickets([]);
     this.setCurrentParticipants([]);
     this.setWinning(null);
@@ -121,13 +118,16 @@ export class RandomDrawService {
 
 
 
-  private WinNumber = () =>
+  private WinNumber = () => {
     this.setWinningNumberTicket(
       this.eligibleTicketsReadonly()[Math.floor(Math.random() * this.eligibleTicketsReadonly().length)]
     );
+  }
 
 
-  private WinName = () =>
+
+  private WinName = () => {
     this.setWinningNameTicket(this.currentParticipantsReadonly()[Math.floor(Math.random() * this.currentParticipantsReadonly().length)]);
+  }
 
 }

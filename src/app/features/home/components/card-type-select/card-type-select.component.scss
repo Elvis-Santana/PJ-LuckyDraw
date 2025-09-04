@@ -1,8 +1,13 @@
 :host {
 
-  p, button { font-size: 1.5em;}
+  p,
+  button {
+    font-size: 1.5em;
+  }
 
-  button { height: 100%;}
+  button {
+    height: 100%;
+  }
 
   @media (min-width: 600px) {
     flex-grow: 1;
@@ -15,6 +20,15 @@
 
   }
 
+  .card-type-select {
+    display: grid;
+    height: 100%;
+    grid-template-rows: 3rem auto 2.5rem;
+
+    h3{
+      font-size: 1.5em;
+    }
+  }
 
 
 

@@ -8,20 +8,22 @@
     <input type="text" name="name" id="name" formControlName="name" placeholder="Digite o nome do sorteio/refa">
   </div>
 
+  @if(typeLuckyDraw() == cardType.RifaNumerica){
+  <div class="form-group">
+    <label for="quantity">quantidade de números</label>
+    <input type="number" min="1" max="100" name="quantity" id="quantity" formControlName="quantity" placeholder="Digite a quantidade de números">
+  </div>
+  }
+
   <div class="form-group">
     <label class="label_valor" for="valorUnidade">
       valor por unidade
     </label>
-    <input  type="number" min="1" max="100" name="valorUnidade" id="valorUnidade" formControlName="valorUnidade">
+    <input type="number" min="1" max="100" name="valorUnidade" id="valorUnidade" formControlName="valorUnidade" placeholder="Digite o valor por unidade">
 
   </div>
 
 
-  @if(typeLuckyDraw() == cardType.RifaNumerica){
-  <div class="form-group">
-    <label for="quantity">quantidade de números</label>
-    <input type="number" min="1" max="100" name="quantity" id="quantity" formControlName="quantity">
-  </div>
-  }
+
   <button class="btn_primary" (click)="onEventCreateLuckyDraw()" type="button">confirmar</button>
 </form>
