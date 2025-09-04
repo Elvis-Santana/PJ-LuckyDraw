@@ -18,11 +18,17 @@ export const routes: Routes = [
         loadChildren: () => import('./features/random-draw/router').then(m => m.routes)
       },
       {
-        path: '**',
-        redirectTo: '',
-        pathMatch: 'full'
-      }
+        path: 'gerenciar',
+        loadChildren: () => import('./features/gerenciador/router').then(m => m.routes)
+      },
+
     ]
+
+  },
+  {
+    path: '**',
+    redirectTo: '',
+    pathMatch: 'full'
   }
 ];
 
