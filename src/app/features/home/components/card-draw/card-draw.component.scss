@@ -5,45 +5,42 @@ $icon__containeSize: 25px;
   width: 100%;
   position: relative;
 
-  .icon__container {
-    position: absolute;
-    width: $icon__containeSize;
-    height: $icon__containeSize;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: #fff;
-    border-radius: 50%;
-    top: calc(-25px/2);
-    left: 0;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
-
-    .icon {
-      cursor: pointer;
-
-      &:active {
-        transform: scale(0.9);
-      }
-
-      &:hover {
-        transform: scale(1.1);
-      }
-    }
-  }
-
-  .card__draw {
-    display: grid;
-    height: 100%;
-    grid-template-rows: 1fr auto;
-  }
-
   @media (min-width: 600px) {
     flex-grow: 1;
     flex-shrink: 1;
     flex-basis: 200px;
     flex-wrap: wrap;
   }
+}
 
+.card__container__icon {
+  position: absolute;
+  width: $icon__containeSize;
+  height: $icon__containeSize;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #fff;
+  border-radius: 50%;
+  top: calc(-25px/2);
+  left: 0;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
 
+  .icon {
+    cursor: pointer;
 
+    &:active {
+      transform: scale(0.9);
+    }
+
+    &:hover {
+      transform: scale(1.1);
+    }
+  }
+}
+
+.card__draw {
+  display: grid;
+  height: 100%;
+  grid-template-rows: 1fr auto;
 }

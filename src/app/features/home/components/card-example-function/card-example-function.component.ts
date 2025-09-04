@@ -1,5 +1,6 @@
 import { Component, input } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent } from "@/shered/card-layout/card-layout.component";
 
 export interface ICard_example_function {
   icon: string,
@@ -10,7 +11,7 @@ export interface ICard_example_function {
 
 @Component({
   selector: 'app-card-example-function',
-  imports: [MatIconModule],
+  imports: [MatIconModule, CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent],
   templateUrl: './card-example-function.component.html',
   styleUrl: './card-example-function.component.scss'
 })

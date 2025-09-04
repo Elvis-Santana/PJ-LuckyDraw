@@ -1,18 +1,22 @@
-<article class="card_example_function">
-  <div class="card_example_function_header">
+
+
+<app-card-layout class="card_example_function">
+
+  <app-card-hender class="card_example_function_header">
     <mat-icon data-testid="icon">{{card().icon}}</mat-icon>
 
     <h2 data-testid="title">{{card().title}}</h2>
+  </app-card-hender>
 
 
-  </div>
-
-  <div class="card_example_function_body">
+  <app-card-bady class="card_example_function_body">
     <p data-testid="text">{{card().text}}</p>
 
-  </div>
+  </app-card-bady>
 
-  <img data-testid="img" class="card_example_function_img" [src]="card().img" alt="">
+  <app-card-footer class="card_example_function_footer">
+    <img data-testid="img" class="card_example_function_img" [src]="card().img" alt="">
 
-</article>
-<hr>
+  </app-card-footer>
+
+</app-card-layout>
