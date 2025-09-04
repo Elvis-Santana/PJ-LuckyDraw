@@ -9,11 +9,12 @@ import { CardExampleFunctionComponent, ICard_example_function } from "./componen
 import { CardTypeSelectComponent } from "./components/card-type-select/card-type-select.component";
 import { ConfigLuckyDrawComponent } from "./components/config-lucky-draw/config-lucky-draw.component";
 import ICardTypeSelect from "./interfaces/ICard-Type-Select";
+import { RouterModule } from '@angular/router';
 
 
 @Component({
   selector: 'app-home',
-  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent, CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent],
+  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent, CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent,RouterModule],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss'
 })

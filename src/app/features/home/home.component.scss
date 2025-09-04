@@ -74,7 +74,7 @@
 
      .text {
        width: 100%;
-       max-width: 400px;
+       max-width: 900px;
        border-radius: 5px;
        backdrop-filter: blur(20px);
        background-color: rgba(0, 0, 0, 0.116);
@@ -82,7 +82,16 @@
 
        color: rgb(207, 207, 207);
 
+       
+
+       .link__gerenciar {
+         background-color: var(--secondary);
+         color: rgb(207, 207, 207);
+         text-transform: none;
+
+       }
      }
+
 
 
    }
@@ -100,10 +109,6 @@
      box-sizing: border-box;
      max-width: 1200px;
 
-     //  @media (min-width: 600px) {
-     //    grid-template-columns: repeat(2, 1fr);
-
-     //  }
 
 
    }

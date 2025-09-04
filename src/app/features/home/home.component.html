@@ -3,7 +3,7 @@
   <div class="text">
     <h2>
       Bem-vindo ao nosso site de sorteios! Aqui você pode criar e gerenciar seus sorteios de forma simples e rápida.
-
+      <a class="link__gerenciar" role="link" style="cursor: pointer;" routerLink="/gerenciar">click aquí</a>
     </h2>
   </div>
 
@@ -40,7 +40,7 @@
 
 
 @if(this.typeLuckyDraw()){
-  <app-config-lucky-draw (typeLuckyDrawResert)="onEventResertTypeLuckyDraw()" [typeLuckyDraw]="typeLuckyDraw()!" />
+<app-config-lucky-draw (typeLuckyDrawResert)="onEventResertTypeLuckyDraw()" [typeLuckyDraw]="typeLuckyDraw()!" />
 
 }
 
