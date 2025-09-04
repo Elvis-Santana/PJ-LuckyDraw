@@ -1,6 +1,6 @@
-<section class="container_home --parte1">
+<section class="container_home --style1">
 
-  <div class="text">
+  <div class="presentation_home">
     <h2>
       Bem-vindo ao nosso site de sorteios! Aqui você pode criar e gerenciar seus sorteios de forma simples e rápida.
       <a class="link__gerenciar" role="link" style="cursor: pointer;" routerLink="/gerenciar">click aquí</a>
@@ -13,7 +13,7 @@
 
 
 
-<section class="container_home --parte2">
+<section class="container_home --style2">
 
   @for (item of card_exemple(); track $index) {
   <app-card-example-function [card]="item"></app-card-example-function>
@@ -22,7 +22,7 @@
 </section>
 
 
-<section class="escolher">
+<!-- <section class="escolher">
   <h2 class="title_home_1">Qual tipo de sorteio você quer ?</h2>
 
   <article class="container_escolher_card ">
@@ -55,4 +55,4 @@
     }
   </article>
 
-</section>
+</section> -->
