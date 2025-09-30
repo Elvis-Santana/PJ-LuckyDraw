@@ -1,6 +1,6 @@
+import ICardTypeSelect from "@/features/home/interfaces/ICard-Type-Select";
 import { CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent } from "@/shered/card-layout/card-layout.component";
 import { Component, input, output } from "@angular/core";
-import ICardTypeSelect from "../../interfaces/ICard-Type-Select";
 
 @Component({
   selector: 'app-card-type-select',

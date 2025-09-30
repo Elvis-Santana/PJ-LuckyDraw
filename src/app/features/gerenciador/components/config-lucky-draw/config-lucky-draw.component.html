@@ -1,4 +1,4 @@
-<form [formGroup]="form">
+<form [formGroup]="form"  (ngSubmit)="onEventCreateLuckyDraw()">
   <div class="form-group">
     <mat-icon title="Voltar" (click)="typeLuckyDrawResert.emit()" class="back">arrow_circle_left</mat-icon>
     <label class="label_name" for="name">
@@ -25,5 +25,5 @@
 
 
 
-  <button class="btn_primary" (click)="onEventCreateLuckyDraw()" type="button">confirmar</button>
+  <button class="btn_primary"  type="submit">confirmar</button>
 </form>

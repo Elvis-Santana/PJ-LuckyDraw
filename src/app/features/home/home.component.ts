@@ -1,22 +1,27 @@
-import { CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent } from "@/shered/card-layout/card-layout.component";
 import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
 import { IDb } from "@/shered/interfaces/IDb";
 import { DbService } from "@/shered/services/db/db.service";
-import { Component, signal, inject } from "@angular/core";
+import { Component, signal, computed, inject } from "@angular/core";
 import { MatIconModule } from "@angular/material/icon";
-import { CardDrawComponent } from "./components/card-draw/card-draw.component";
 import { CardExampleFunctionComponent, ICard_example_function } from "./components/card-example-function/card-example-function.component";
-import { CardTypeSelectComponent } from "./components/card-type-select/card-type-select.component";
-import { ConfigLuckyDrawComponent } from "./components/config-lucky-draw/config-lucky-draw.component";
-import ICardTypeSelect from "./interfaces/ICard-Type-Select";
-import { RouterModule } from '@angular/router';
 
+import ICardTypeSelect from "./interfaces/ICard-Type-Select";
+import { Router, RouterModule } from '@angular/router';
+import { fadeIn, fadeExample, fadePresentationHome, cardAnim } from "./animations";
 
 @Component({
   selector: 'app-home',
-  imports: [CardTypeSelectComponent, ConfigLuckyDrawComponent, CardDrawComponent, MatIconModule, CardExampleFunctionComponent, CardLayoutComponent, CardHenderComponent, CardBadyComponent, CardFooterComponent,RouterModule],
+  imports: [MatIconModule, CardExampleFunctionComponent, RouterModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.scss'
+  styleUrl: './home.component.scss',
+  animations: [
+    fadeIn,
+    fadeExample,
+    fadePresentationHome,
+    cardAnim
+
+  ]
+
 })
 export class HomeComponent {
 
@@ -49,42 +54,6 @@ export class HomeComponent {
       text: "Nossa plataforma foi desenvolvida pensando na melhor experiência do usuário, com uma interface intuitiva e fácil de usar. Navegue facilmente entre as funcionalidades, crie e gerencie seus sorteios com poucos cliques. Oferecemos um design responsivo que se adapta a qualquer dispositivo, permitindo que você acesse e controle seus sorteios de  onde estiver."
     }
   ])
-
-  protected dbService = inject(DbService);
-
-  public readonly db = this.dbService.DB;
-  protected typeLuckyDraw = signal<TypeLuckyDraw | null>(null);
-  protected cardTypeSelect = signal<ICardTypeSelect[]>([
-    {
-      Title: 'Rifa de Números',
-      Description: 'Neste tipo de rifa, cada participante escolhe um ou mais números disponíveis. Após todos escolherem, é realizado um sorteio para definir o número vencedor.',
-      Type: TypeLuckyDraw.RifaNumerica
-    },
-    {
-      Title: 'Sorteio por nome',
-      Description: 'Neste tipo de rifa, cada participante insere seu nome em  uma lista. é realizado um sorteio para definir o nome vencedor.',
-      Type: TypeLuckyDraw.SorteioPorNome
-    },
-
-  ])
-
-
-
-  public onEventSelectType = (cardTypeSelect: ICardTypeSelect) => {
-
-
-    this.typeLuckyDraw.set(cardTypeSelect.Type);
-
-
-  }
-
-
-  public onEventResertTypeLuckyDraw = () =>
-    this.typeLuckyDraw.set(null);
-
-
-  public onEventDeleteSorteio = (db: IDb) =>
-    this.dbService.deleteSorteio(this.db(), db);
 
 
 

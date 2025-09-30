@@ -130,15 +130,20 @@
   @media (min-width: 1025px) {}
 }
 
-.card__name {
-  word-break: break-word;
-  font-size: 1.1em;
-  font-weight: 400;
+.card__participantName__mode {
+  display: grid;
+  grid-template-columns: 1fr auto;
 
-}
+  .card__name {
+    word-break: break-word;
+    font-size: 1.1em;
+    font-weight: 400;
+  }
 
-.btn_primary {
-  width: auto;
-  height: auto;
-  padding: 0;
+  .btn_primary {
+    width: auto;
+    height: auto;
+    padding: 0;
+  }
+
 }

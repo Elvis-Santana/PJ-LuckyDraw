@@ -1,17 +1,18 @@
 <section class="conatiner__sorteios">
 
-
   <article>
     @for (item of db(); track $index) {
 
-    <app-card-layout>
+    <!-- <app-card-layout>
       <app-card-hender>
         <p>{{item.name}}</p>
       </app-card-hender>
       <app-card-bady>
-        <button (click)="randomDrawService.selectSorteio(item)">select</button>
+        <button [@effect]="'valid'" (click)="randomDrawService.selectSorteio(item)">select</button>
       </app-card-bady>
-    </app-card-layout>
+    </app-card-layout> -->
+
+    <app-db-selection-card (event)="randomDrawService.selectSorteio($event)" [item]="item"></app-db-selection-card>
 
     }
   </article>
@@ -21,15 +22,14 @@
 
 <section class="conatiner__participantes">
   <article class="participantes">
-    @for (item of randomDrawService.currentParticipantsReadonly(); track $index) {
+    @for (item of randomDrawService.currentParticipantsReadonly(); track item.id) {
 
     <app-card-layout>
       <app-card-hender>
         <p>{{item.name}}</p>
       </app-card-hender>
       <app-card-bady>
-        $ {{item.gasto}}
-
+        <p>$ {{item.gasto}}</p>
       </app-card-bady>
     </app-card-layout>
     }

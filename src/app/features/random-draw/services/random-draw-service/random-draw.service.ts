@@ -2,7 +2,8 @@ import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
 import { IDb } from "@/shered/interfaces/IDb";
 import ILuckyDraw from "@/shered/interfaces/ILucky-draw";
 import { IParticipants, ParticipantBase, participantName } from "@/shered/interfaces/IParticipants";
-import { Injectable, signal, computed } from "@angular/core";
+import { Injectable, signal, computed, effect } from "@angular/core";
+import { D } from "node_modules/@angular/cdk/bidi-module.d-D-fEBKdS";
 import { Subject, timer, take, tap, last, delay, map, finalize, takeUntil, switchMap } from "rxjs";
 
 
@@ -55,16 +56,24 @@ export class RandomDrawService {
   private destroy$ = new Subject<void>();
 
 
+
+  constructor() {
+  }
+
+
   public eventSortear() {
     this.event$.next();
   }
 
   public selectSorteio = (d: IDb) => {
 
-    if (!d) {
-      // console.error("inalid")
-      return;
-    }
+
+    
+
+
+
+
+
     this.setDb(d);
     this.setCurrentParticipants(d.participants || []);
     this.setEligibleTickets(d.luckyDraws!.filter(x => x.click) || [])

@@ -26,10 +26,10 @@
   </form>
 
   <article class="container__participantes">
-    @for (item of participants(); track $index) {
+    @for (item of participants(); track item.id) {
 
     @if(this.typeLuckyDraw() ==TypeLuckyDraw.RifaNumerica){
-    <app-card-participants
+    <app-card-participants @nomeNamePlaceholder
       [card]="cards()"
       (mark)="onMarkCardParticipant($event.participants,$event.luckyDraw)"
       [participantActive]="item===participant()"
@@ -37,11 +37,11 @@
       (participantDelete)="onDeleteParticipant($event)" [participant]="item" />
     }@else {
 
-    <app-card-layout >
+    <app-card-layout @nomeNamePlaceholder  class="card__participantName__mode" >
       <app-card-hender>
         <p class="card__name">{{item.name}}</p>
       </app-card-hender>
-      <app-card-bady>
+      <app-card-bady >
 
         <button (click)="onDeleteParticipant(item)" type="button" class="btn_primary">
           <mat-icon >delete</mat-icon>

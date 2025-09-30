@@ -10,6 +10,8 @@ import { LuckyDrawService } from "./services/lucky-draw-service/lucky-draw.servi
 import { v4 as uuid } from 'uuid';
 import { TypeLuckyDraw } from "@/shered/enums/Type-lucky-draw";
 import { CardLayoutComponent, CardHenderComponent, CardBadyComponent } from "@/shered/card-layout/card-layout.component";
+import { nomeNamePlaceholder } from "@/shered/animations";
+
 
 
 @Component({
@@ -19,7 +21,8 @@ import { CardLayoutComponent, CardHenderComponent, CardBadyComponent } from "@/s
     '[class]': 'this.classStyle()',
   },
   templateUrl: './lucky-draw.component.html',
-  styleUrl: './lucky-draw.component.scss'
+  styleUrl: './lucky-draw.component.scss',
+  animations: [nomeNamePlaceholder]
 })
 export class LuckyDrawComponent implements OnDestroy {
 
@@ -33,6 +36,10 @@ export class LuckyDrawComponent implements OnDestroy {
 
   classStyle = computed(() => (this.typeLuckyDraw()!) == TypeLuckyDraw.RifaNumerica ? "numberMode" : 'nameMode')
   public readonly TypeLuckyDraw = TypeLuckyDraw;
+
+
+
+
 
 
   protected form = new FormGroup({
@@ -74,11 +81,11 @@ export class LuckyDrawComponent implements OnDestroy {
 
     if (this.typeLuckyDraw() == TypeLuckyDraw.RifaNumerica)
       this.luckyDrawService.addParticipant(
-        new participantNumber(participant.id, participant.name, participant.numbers,participant.gasto)
+        new participantNumber(participant.id, participant.name, participant.numbers, participant.gasto)
       );
     else
       this.luckyDrawService.addParticipant(
-        new participantName(participant.id, participant.name,participant.numbers, participant.gasto)
+        new participantName(participant.id, participant.name, participant.numbers, participant.gasto)
       );
 
 

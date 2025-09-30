@@ -6,6 +6,11 @@ export const routes: Routes = [
     children: [
       {
         path: '',
+        redirectTo: '',
+        pathMatch: 'full'
+      },
+      {
+        path: '',
         loadChildren: () => import('./features/home/router').then(m => m.routes)
       },
       {
@@ -27,7 +32,7 @@ export const routes: Routes = [
   },
   {
     path: '**',
-    redirectTo: '',
+    redirectTo: '/',
     pathMatch: 'full'
   }
 ];

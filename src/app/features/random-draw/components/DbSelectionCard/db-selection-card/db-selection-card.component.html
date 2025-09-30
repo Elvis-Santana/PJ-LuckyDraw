@@ -1,0 +1,8 @@
+<app-card-layout>
+  <app-card-hender>
+    <p>{{item().name}}</p>
+  </app-card-hender>
+  <app-card-bady>
+    <button  class="btn_primary" [@effect]="buttonState()" (click)="onEvent()">select</button>
+  </app-card-bady>
+</app-card-layout>

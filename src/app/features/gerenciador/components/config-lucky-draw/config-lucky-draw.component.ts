@@ -29,7 +29,10 @@ export class ConfigLuckyDrawComponent {
   constructor() {
     effect(() => {
 
-      if (this.typeLuckyDraw()) this.viewportScroller.scrollToAnchor('form');
+      if (this.typeLuckyDraw()) {
+        this.viewportScroller.setOffset([0, 100]);
+        this.viewportScroller.scrollToAnchor('form');
+      }
 
     })
   }
@@ -58,28 +61,22 @@ export class ConfigLuckyDrawComponent {
       participants: [],
       total: 0,
       valorUnidade: this.form.get('valorUnidade')?.value!,
-
-
     }
 
 
-    for (var i = 0; i < this.form.get('quantity')?.value!; i++) {
+    for (var i = 0; i < this.form.get('quantity')?.value!; i++)
       db.luckyDraws?.push({
         idNumberSelect: uuid(),
         numberSelect: i + 1,
         click: false,
         idParticipant: ''
       })
-    }
 
-    this.dbService.add(db);
-    this.typeLuckyDrawResert.emit();
 
+    this.addLuckyDrawToDatabase(db);
   }
 
   private onAddSorteioModoName = () => {
-
-  
     if (this.form.get('name')?.invalid || this.form.get('valorUnidade')?.invalid) { console.error("Formulário inválido"); return; }
     let db: IDb = {
       id: uuid(),
@@ -90,13 +87,15 @@ export class ConfigLuckyDrawComponent {
       participants: [],
       total: 0,
       valorUnidade: this.form.get('valorUnidade')?.value!,
+    };
 
-
-    }
-    this.dbService.add(db);
-    this.typeLuckyDrawResert.emit();
-
+    this.addLuckyDrawToDatabase(db);
 
   }
 
+
+  private addLuckyDrawToDatabase(db: IDb) {
+    this.dbService.add(db);
+    this.typeLuckyDrawResert.emit();
+  }
 }

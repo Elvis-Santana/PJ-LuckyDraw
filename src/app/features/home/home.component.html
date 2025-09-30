@@ -1,7 +1,9 @@
+
+
 <section class="container_home --style1">
 
-  <div class="presentation_home">
-    <h2>
+  <div @fade-presentation_home class="presentation_home">
+    <h2 >
       Bem-vindo ao nosso site de sorteios! Aqui você pode criar e gerenciar seus sorteios de forma simples e rápida.
       <a class="link__gerenciar" role="link" style="cursor: pointer;" routerLink="/gerenciar">click aquí</a>
     </h2>
@@ -13,46 +15,14 @@
 
 
 
-<section class="container_home --style2">
-
+<section  @fade-example class="container_home --style2">
   @for (item of card_exemple(); track $index) {
-  <app-card-example-function [card]="item"></app-card-example-function>
+
+
+    <app-card-example-function   class="card" [card]="item"></app-card-example-function>
 
   }
 </section>
 
 
-<!-- <section class="escolher">
-  <h2 class="title_home_1">Qual tipo de sorteio você quer ?</h2>
 
-  <article class="container_escolher_card ">
-
-
-    @for (item of cardTypeSelect(); track $index) {
-    <app-card-type-select [cardType]="item" (selectType)="onEventSelectType($event)" />
-    }
-
-
-  </article>
-
-
-</section>
-
-
-@if(this.typeLuckyDraw()){
-<app-config-lucky-draw (typeLuckyDrawResert)="onEventResertTypeLuckyDraw()" [typeLuckyDraw]="typeLuckyDraw()!" />
-
-}
-
-<section class="escolher">
-  <h2>Lista de sorteios</h2>
-
-  <article class="container_escolher_card">
-
-    @for (item of db(); track $index) {
-    <app-card-draw [draw]="item" (deleteSorteio)="onEventDeleteSorteio($event)"></app-card-draw>
-
-    }
-  </article>
-
-</section> -->

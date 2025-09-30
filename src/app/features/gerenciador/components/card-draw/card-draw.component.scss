@@ -42,5 +42,9 @@ $icon__containeSize: 25px;
 .card__draw {
   display: grid;
   height: 100%;
-  grid-template-rows: 1fr auto;
+  grid-template-columns: 1fr auto;
+
+  .card__draw__body {
+    align-content: center;
+  }
 }

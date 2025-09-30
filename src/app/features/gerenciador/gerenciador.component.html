@@ -1,1 +1,40 @@
-<p>gerenciador works!</p>
+<div @open style="position: relative;">
+  <section class="container_gerenciador --style1">
+    <h2 class="title_home_1">Qual tipo de sorteio você quer ?</h2>
+
+    <article class="container_gerenciad_card --style1 ">
+
+
+      @for (item of cardTypeSelect(); track $index) {
+      <app-card-type-select [cardType]="item" (selectType)="onEventSelectType($event)" />
+      }
+
+
+    </article>
+
+
+  </section>
+
+
+  @if(this.typeLuckyDraw()){
+  <app-config-lucky-draw (typeLuckyDrawResert)="onEventResertTypeLuckyDraw()" [typeLuckyDraw]="typeLuckyDraw()!" />
+
+  }
+
+  <section class="container_gerenciador --style2">
+    <h2>Lista de sorteios</h2>
+
+    <article class="container_gerenciad_card --style2">
+
+      @for (item of db(); track item.id) {
+      <app-card-draw [@enterAnimation]="!animados().has(item.id) ? 'in' : 'done'" [draw]="item"
+        (deleteSorteio)="onEventDeleteSorteio($event)"></app-card-draw>
+
+      }
+    </article>
+
+  </section>
+
+</div>
+
+
